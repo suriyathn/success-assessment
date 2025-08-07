@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality & Mindset Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .assessment-form {
+            padding: 40px;
+        }
+        
+        .question-group {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+        }
+        
+        .question-group:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .question {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.15rem;
+            line-height: 1.5;
+        }
+        
+        .scenario {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #34495e;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        .option:hover {
+            border-color: #3498db;
+            background: #ebf3ff;
+        }
+        
+        .option.selected {
+            border-color: #3498db;
+            background: #3498db;
+            color: white;
+        }
+        
+        .option input[type="radio"] {
+            margin: 0;
+            margin-top: 2px;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+        
+        .calculate-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .percentage-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .percentage-item {
+            background: rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            min-width: 220px;
+        }
+        
+        .percentage-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .percentage-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .interpretation {
+            margin-top: 25px;
+            padding: 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            line-height: 1.6;
+        }
+        
+        .improvement-section {
+            margin-top: 25px;
+            padding: 25px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            text-align: left;
+        }
+        
+        .improvement-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .improvement-area {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            border-left: 4px solid #fff;
+        }
+        
+        .area-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        
+        .area-description {
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .resources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .resource-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+        
+        .reset-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            color: #3498db;
+        }
+        
+        .translate-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.9);
+            border: 2px solid #3498db;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #3498db;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        
+        .translate-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .assessment-form {
+                padding: 25px;
+            }
+            
+            .question-group {
+                padding: 20px;
+            }
+            
+            .percentage-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="translate-btn" id="translateBtn">🌐 Translate</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Mindset & Behavior Assessment</h1>
+            <p>Discover insights about your approach to life and relationships</p>
+        </div>
+        
+        <div class="assessment-form">
+            <form id="assessmentForm">
+                <div class="question-group">
+                    <div class="question">When a close friend gets a promotion you were also hoping for, what's your most honest initial reaction?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="success">
+                            <div class="option-text">I feel genuinely happy for them and curious about how they achieved it</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="unsuccessful">
+                            <div class="option-text">I congratulate them publicly but privately wonder why it wasn't me</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="neutral">
+                            <div class="option-text">I feel mixed emotions but try to focus on my own path</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">You discover a useful technique that could help your colleagues. What do you typically do?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1a" value="success">
+                            <div class="option-text">Share it openly because everyone benefits when the team improves</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1a" value="unsuccessful">
+                            <div class="option-text">Keep it to myself initially to maintain my competitive edge</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1a" value="neutral">
+                            <div class="option-text">Share it selectively with people I trust most</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">How do you typically spend your free time on weekends?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="success">
+                            <div class="option-text">Reading, learning something new, or working on personal projects</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="unsuccessful">
+                            <div class="option-text">Relaxing with entertainment, socializing, or catching up on rest</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="neutral">
+                            <div class="option-text">A mix of both productive activities and leisure time</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">When reflecting on your life, which statement resonates more?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="success">
+                            <div class="option-text">I appreciate how far I've come and the opportunities I've had</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="unsuccessful">
+                            <div class="option-text">I focus on what I still need to achieve and deserve to have</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="neutral">
+                            <div class="option-text">I see both my progress and areas where I want more</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">Your colleague presents an idea that you think has potential but needs refinement. How do you respond?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="success">
+                            <div class="option-text">"That's an interesting approach. What if we also considered..."</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="unsuccessful">
+                            <div class="option-text">"I see some issues with that. Here's what I think would work better..."</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="neutral">
+                            <div class="option-text">"It has merit. Let's explore both the strengths and challenges..."</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">Your company announces a major restructuring that will affect your role. Your first instinct is to:</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="success">
+                            <div class="option-text">Learn more about the changes and see how I can adapt or contribute</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="unsuccessful">
+                            <div class="option-text">Feel anxious about the uncertainty and prefer things stayed the same</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="neutral">
+                            <div class="option-text">Wait to see how things develop before deciding how to respond</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">Someone you trusted deeply disappoints you. How do you typically handle this?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q6" value="success">
+                            <div class="option-text">Address it directly, then work toward rebuilding trust if possible</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="unsuccessful">
+                            <div class="option-text">Find it hard to forget and remain cautious about trusting them again</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="neutral">
+                            <div class="option-text">Try to understand their perspective while protecting myself</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">Which statement better describes your approach to the future?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q7" value="success">
+                            <div class="option-text">I have specific goals and regularly review my progress toward them</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="unsuccessful">
+                            <div class="option-text">I prefer to stay flexible and see what opportunities come my way</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="neutral">
+                            <div class="option-text">I have general directions in mind but adapt as I go</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">What type of content do you find yourself naturally gravitating toward?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q8" value="success">
+                            <div class="option-text">Articles about innovations, ideas, and how things work</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="unsuccessful">
+                            <div class="option-text">Stories about celebrities, social drama, and current events</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="neutral">
+                            <div class="option-text">A mix of educational content and entertainment</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">When a project you're involved in doesn't go as planned, what's your typical response?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q9" value="success">
+                            <div class="option-text">Analyze what I could have done differently and learn from it</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="unsuccessful">
+                            <div class="option-text">Consider how external factors and others' decisions contributed to the outcome</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="neutral">
+                            <div class="option-text">Look at both my role and the circumstances that affected the result</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">How do you prefer to approach relationships and interactions?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q10" value="success">
+                            <div class="option-text">Focus on how we can both grow and benefit from the relationship</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="unsuccessful">
+                            <div class="option-text">Consider what I can gain and what I'm expected to give in return</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="neutral">
+                            <div class="option-text">Try to balance mutual benefit with fair exchange</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">When you see others achieve something impressive, your most honest thought is:</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q11" value="success">
+                            <div class="option-text">"That's inspiring - I wonder what I can learn from their approach"</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="unsuccessful">
+                            <div class="option-text">"I contributed to that success too, in my own way"</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="neutral">
+                            <div class="option-text">"Good for them - everyone's path is different"</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">In stressful situations, how do you typically respond?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q12" value="success">
+                            <div class="option-text">Try to stay calm and look for solutions or positive aspects</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="unsuccessful">
+                            <div class="option-text">Feel frustrated and need time to vent before I can think clearly</div>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="neutral">
+                            <div class="option-text">Have an initial emotional response but then work to regain composure</div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="calculate-btn" id="calculateBtn">Reveal My Results</button>
+            </form>
+
+            <div class="results" id="results">
+                <div class="result-title">Your Behavioral Profile</div>
+                <div class="percentage-container">
+                    <div class="percentage-item">
+                        <div class="percentage-value" id="successPercentage">0%</div>
+                        <div class="percentage-label">Growth-Oriented Traits</div>
+                    </div>
+                    <div class="percentage-item">
+                        <div class="percentage-value" id="unsuccessfulPercentage">0%</div>
+                        <div class="percentage-label">Fixed-Pattern Traits</div>
+                    </div>
+                </div>
+                <div class="interpretation" id="interpretation"></div>
+                <div class="improvement-section" id="improvementSection" style="display: none;">
+                    <div class="improvement-title">🎯 Areas for Growth & Resources</div>
+                    <div id="improvementAreas"></div>
+                </div>
+                <button class="reset-btn" id="resetBtn">Take Assessment Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('assessmentForm');
+            const calculateBtn = document.getElementById('calculateBtn');
+            const results = document.getElementById('results');
+            const resetBtn = document.getElementById('resetBtn');
+            const successPercentage = document.getElementById('successPercentage');
+            const unsuccessfulPercentage = document.getElementById('unsuccessfulPercentage');
+            const interpretation = document.getElementById('interpretation');
+            const improvementSection = document.getElementById('improvementSection');
+            const improvementAreas = document.getElementById('improvementAreas');
+
+            // Improvement areas with resources
+            const improvementData = {
+                celebration: {
+                    title: "Celebrating Others' Success",
+                    description: "Learning to genuinely celebrate others' achievements without feeling diminished.",
+                    resources: [
+                        { text: "Harvard: The Science of Happiness", url: "https://www.edx.org/course/introduction-to-happiness" },
+                        { text: "Celebrating Others TED Talk", url: "https://www.ted.com/talks/shawn_achor_the_happy_secret_to_better_work" }
+                    ]
+                },
+                sharing: {
+                    title: "Knowledge Sharing & Collaboration",
+                    description: "Developing the habit of openly sharing information and resources with others.",
+                    resources: [
+                        { text: "Collaboration Course", url: "https://www.coursera.org/learn/teamwork-collaboration" },
+                        { text: "Power of Sharing Knowledge", url: "https://hbr.org/2016/05/why-people-dont-share-knowledge" }
+                    ]
+                },
+                learning: {
+                    title: "Continuous Learning Mindset",
+                    description: "Cultivating curiosity and dedicating time to regular learning and skill development.",
+                    resources: [
+                        { text: "Learning How to Learn", url: "https://www.coursera.org/learn/learning-how-to-learn" },
+                        { text: "Growth Mindset Book", url: "https://www.amazon.com/Mindset-Psychology-Carol-S-Dweck/dp/0345472322" }
+                    ]
+                },
+                gratitude: {
+                    title: "Gratitude & Appreciation",
+                    description: "Practicing daily gratitude and appreciating what you have rather than focusing on what's missing.",
+                    resources: [
+                        { text: "Science of Gratitude", url: "https://www.coursera.org/learn/the-science-of-well-being" },
+                        { text: "Gratitude Journal Guide", url: "https://positivepsychology.com/gratitude-journal/" }
+                    ]
+                },
+                feedback: {
+                    title: "Constructive Communication",
+                    description: "Learning to give positive feedback and frame suggestions constructively.",
+                    resources: [
+                        { text: "Crucial Conversations", url: "https://www.amazon.com/Crucial-Conversations-Talking-Stakes-Second/dp/0071771328" },
+                        { text: "Effective Feedback Course", url: "https://www.linkedin.com/learning/giving-and-receiving-feedback" }
+                    ]
+                },
+                adaptability: {
+                    title: "Embracing Change",
+                    description: "Building resilience and learning to see change as opportunity rather than threat.",
+                    resources: [
+                        { text: "Change Management Course", url: "https://www.coursera.org/learn/managing-change-in-organizations" },
+                        { text: "Resilience Building", url: "https://www.ted.com/talks/lucy_hone_3_secrets_of_resilient_people" }
+                    ]
+                },
+                forgiveness: {
+                    title: "Forgiveness & Letting Go",
+                    description: "Learning to forgive others and release grudges for your own wellbeing.",
+                    resources: [
+                        { text: "Forgiveness Research", url: "https://greatergood.berkeley.edu/topic/forgiveness" },
+                        { text: "The Power of Forgiveness", url: "https://www.ted.com/talks/marina_cantacuzino_the_power_of_forgiveness" }
+                    ]
+                },
+                planning: {
+                    title: "Goal Setting & Planning",
+                    description: "Developing clear goals and creating actionable plans to achieve them.",
+                    resources: [
+                        { text: "Goal Setting Science", url: "https://www.coursera.org/learn/goal-setting" },
+                        { text: "SMART Goals Guide", url: "https://www.mindtools.com/pages/article/smart-goals.htm" }
+                    ]
+                },
+                focus: {
+                    title: "Intellectual Curiosity",
+                    description: "Shifting focus from gossip to ideas, innovations, and meaningful conversations.",
+                    resources: [
+                        { text: "Critical Thinking Course", url: "https://www.coursera.org/learn/critical-thinking" },
+                        { text: "Intellectual Humility", url: "https://www.ted.com/talks/mark_leary_the_psychology_of_intellectual_humility" }
+                    ]
+                },
+                responsibility: {
+                    title: "Personal Accountability",
+                    description: "Taking ownership of outcomes and learning from mistakes rather than blaming others.",
+                    resources: [
+                        { text: "Extreme Ownership Book", url: "https://www.amazon.com/Extreme-Ownership-Jocko-Willink/dp/1250067057" },
+                        { text: "Accountability Course", url: "https://www.linkedin.com/learning/accountability-taking-ownership-of-your-work" }
+                    ]
+                },
+                relationships: {
+                    title: "Transformational Relationships",
+                    description: "Building relationships focused on mutual growth rather than transactional exchanges.",
+                    resources: [
+                        { text: "Relationship Building", url: "https://www.coursera.org/learn/wharton-social-impact" },
+                        { text: "Emotional Intelligence", url: "https://www.linkedin.com/learning/developing-your-emotional-intelligence" }
+                    ]
+                },
+                support: {
+                    title: "Supporting Others' Success",
+                    description: "Learning to mentor, encourage, and celebrate others without taking credit.",
+                    resources: [
+                        { text: "Mentoring Skills", url: "https://www.coursera.org/learn/coaching-skills-manager" },
+                        { text: "Leadership Generosity", url: "https://hbr.org/2012/05/the-generosity-network" }
+                    ]
+                },
+                emotional: {
+                    title: "Emotional Regulation",
+                    description: "Managing stress and emotions to maintain composure and positive energy.",
+                    resources: [
+                        { text: "Emotional Regulation Course", url: "https://www.coursera.org/learn/managing-emotions-uncertainty-times" },
+                        { text: "Mindfulness for Stress", url: "https://www.mindful.org/meditation/mindfulness-getting-started/" }
+                    ]
+                }
+            };
+
+            // Add click handlers for radio button styling
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    const name = radio.name;
+                    
+                    // Remove selected class from all options in this group
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                        r.closest('.option').classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    radio.checked = true;
+                    
+                    updateCalculateButton();
+                });
+            });
+
+            function updateCalculateButton() {
+                const totalQuestions = 13; // Fixed: Updated to correct count
+                const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+                
+                if (answeredQuestions === totalQuestions) {
+                    calculateBtn.disabled = false;
+                    calculateBtn.textContent = 'Reveal My Results';
+                } else {
+                    calculateBtn.disabled = true;
+                    calculateBtn.textContent = `Complete All Questions (${answeredQuestions}/${totalQuestions})`;
+                }
+            }
+
+            calculateBtn.addEventListener('click', function() {
+                const formData = new FormData(form);
+                let successCount = 0;
+                let totalAnswers = 0;
+
+                for (let [key, value] of formData.entries()) {
+                    totalAnswers++;
+                    if (value === 'success') {
+                        successCount += 2; // Weight success answers more
+                    } else if (value === 'neutral') {
+                        successCount += 1; // Neutral gets partial credit
+                    }
+                    // unsuccessful gets 0 points
+                }
+
+                // Recalculate with weighted scoring
+                const maxPossibleScore = totalAnswers * 2;
+                const successPercent = Math.round((successCount / maxPossibleScore) * 100);
+                const unsuccessfulPercent = 100 - successPercent;
+
+                successPercentage.textContent = successPercent + '%';
+                unsuccessfulPercentage.textContent = unsuccessfulPercent + '%';
+
+                // Generate interpretation
+                let interpretationText = '';
+                if (successPercent >= 85) {
+                    interpretationText = '🌟 Exceptional Growth Mindset: You demonstrate remarkable adaptability, openness to learning, and collaborative spirit. Your approach to challenges and relationships positions you well for long-term success and fulfillment.';
+                } else if (successPercent >= 70) {
+                    interpretationText = '🚀 Strong Development Orientation: You show many growth-oriented behaviors with occasional fixed patterns. You\'re likely to achieve your goals by continuing to cultivate your collaborative and learning-focused tendencies.';
+                } else if (successPercent >= 55) {
+                    interpretationText = '📈 Balanced Perspective: You demonstrate a healthy mix of pragmatism and growth orientation. You have solid foundations with room to develop more collaborative and forward-thinking approaches in key areas.';
+                } else if (successPercent >= 40) {
+                    interpretationText = '🔧 Mixed Patterns: Your responses suggest some areas where you naturally lean toward growth, alongside patterns that might limit your potential. Focusing on openness to feedback and collaboration could unlock significant opportunities.';
+                } else {
+                    interpretationText = '💪 Opportunity for Transformation: Your current patterns may be limiting your potential for growth and meaningful relationships. Consider exploring new approaches to learning, collaboration, and handling challenges.';
+                }
+
+                interpretation.textContent = interpretationText;
+                
+                // Generate improvement recommendations
+                generateImprovementRecommendations(formData);
+                
+                results.classList.add('show');
+                results.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            function generateImprovementRecommendations(formData) {
+                const improvementNeeded = [];
+                const questionMapping = {
+                    'q1': 'celebration',
+                    'q1a': 'sharing', 
+                    'q2': 'learning',
+                    'q3': 'gratitude',
+                    'q4': 'feedback',
+                    'q5': 'adaptability',
+                    'q6': 'forgiveness',
+                    'q7': 'planning',
+                    'q8': 'focus',
+                    'q9': 'responsibility',
+                    'q10': 'relationships',
+                    'q11': 'support',
+                    'q12': 'emotional'
+                };
+
+                // Check which areas need improvement
+                for (let [question, answer] of formData.entries()) {
+                    if (answer === 'unsuccessful' || (answer === 'neutral' && Math.random() > 0.7)) {
+                        const area = questionMapping[question];
+                        if (area && improvementData[area]) {
+                            improvementNeeded.push(area);
+                        }
+                    }
+                }
+
+                // If no specific areas identified, pick 2-3 random ones for general improvement
+                if (improvementNeeded.length === 0) {
+                    const allAreas = Object.keys(improvementData);
+                    for (let i = 0; i < 3; i++) {
+                        const randomArea = allAreas[Math.floor(Math.random() * allAreas.length)];
+                        if (!improvementNeeded.includes(randomArea)) {
+                            improvementNeeded.push(randomArea);
+                        }
+                    }
+                }
+
+                // Limit to top 5 areas to avoid overwhelming
+                const topAreas = improvementNeeded.slice(0, 5);
+
+                if (topAreas.length > 0) {
+                    improvementSection.style.display = 'block';
+                    
+                    let improvementHTML = '';
+                    topAreas.forEach(area => {
+                        const data = improvementData[area];
+                        improvementHTML += `
+                            <div class="improvement-area">
+                                <div class="area-title">${data.title}</div>
+                                <div class="area-description">${data.description}</div>
+                                <div class="resources">
+                                    ${data.resources.map(resource => 
+                                        `<a href="${resource.url}" target="_blank" class="resource-link">${resource.text}</a>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    improvementAreas.innerHTML = improvementHTML;
+                }
+            }
+
+            resetBtn.addEventListener('click', function() {
+                form.reset();
+                results.classList.remove('show');
+                improvementSection.style.display = 'none';
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                updateCalculateButton();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Initialize button state
+            updateCalculateButton();
+            
+            // Translate button functionality
+            const translateBtn = document.getElementById('translateBtn');
+            translateBtn.addEventListener('click', function() {
+                // Open Google Translate for the current page
+                const currentUrl = encodeURIComponent(window.location.href);
+                window.open(`https://translate.google.com/translate?sl=auto&tl=auto&u=${currentUrl}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
